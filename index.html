@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>地图天气预报</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQnglYhyyBDkKqkRZ/SnMqM3eJLRwQ="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="map-pane" aria-label="地图选点">
+        <div class="topbar">
+          <form class="search" id="searchForm">
+            <label class="sr-only" for="cityInput">搜索城市</label>
+            <input
+              id="cityInput"
+              type="search"
+              autocomplete="off"
+              placeholder="搜索城市，比如 上海 / Tokyo / Paris"
+            />
+            <button class="icon-button primary" type="submit" title="搜索" aria-label="搜索城市">
+              <span aria-hidden="true">⌕</span>
+            </button>
+          </form>
+          <button class="icon-button" id="locateButton" type="button" title="使用当前位置" aria-label="使用当前位置">
+            <span aria-hidden="true">◎</span>
+          </button>
+        </div>
+
+        <div id="map" class="map"></div>
+
+        <div class="map-hint">
+          点击地图任意位置即可切换天气点；也可以搜索城市快速定位。
+        </div>
+      </section>
+
+      <aside class="weather-pane" aria-label="天气预报">
+        <header class="place-header">
+          <div>
+            <p class="eyebrow">当前选点</p>
+            <h1 id="placeName">上海，中国</h1>
+            <p class="coords" id="coords">31.2304, 121.4737</p>
+          </div>
+          <div class="updated" id="updatedAt">正在加载</div>
+        </header>
+
+        <section class="current-weather">
+          <div>
+            <p class="condition" id="conditionText">读取天气中</p>
+            <div class="temperature">
+              <span id="temperature">--</span><span class="unit">°C</span>
+            </div>
+          </div>
+          <div class="weather-mark" id="weatherMark" aria-hidden="true">☁</div>
+        </section>
+
+        <section class="metrics" aria-label="当前指标">
+          <article>
+            <span>体感</span>
+            <strong id="apparent">--°</strong>
+          </article>
+          <article>
+            <span>湿度</span>
+            <strong id="humidity">--%</strong>
+          </article>
+          <article>
+            <span>风速</span>
+            <strong id="wind">-- km/h</strong>
+          </article>
+          <article>
+            <span>降雨概率</span>
+            <strong id="rainChance">--%</strong>
+          </article>
+        </section>
+
+        <section class="forecast-section">
+          <div class="section-title">
+            <h2>未来 24 小时</h2>
+            <span id="timezoneLabel">本地时区</span>
+          </div>
+          <div class="hourly-strip" id="hourlyForecast" aria-label="未来 24 小时天气"></div>
+        </section>
+
+        <section class="forecast-section">
+          <div class="section-title">
+            <h2>7 日预报</h2>
+            <span>最高 / 最低</span>
+          </div>
+          <div class="daily-list" id="dailyForecast" aria-label="七日天气预报"></div>
+        </section>
+
+        <div class="status" id="status" role="status">正在连接天气服务...</div>
+      </aside>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
